@@ -280,12 +280,53 @@ namespace HierarchyGrid
 
         private static void ApplyDependencyProperties(Grid view, HierarchyGridViewModel viewModel)
         {
-            viewModel.DefaultColumnWidth = view.DefaultColumnWidth;
-            viewModel.DefaultRowHeight = view.DefaultRowHeight;
-            viewModel.DefaultHeaderHeight = view.DefaultHeaderHeight;
-            viewModel.DefaultHeaderWidth = view.DefaultHeaderWidth;
-            viewModel.StatusMessage = view.StatusMessage ?? "No message";
+            if (
+                Math.Abs(view.DefaultColumnWidth - HierarchyGridViewModel.DEFAULT_COLUMN_WIDTH)
+                > double.Epsilon
+            )
+                viewModel.DefaultColumnWidth = view.DefaultColumnWidth;
+
+            if (
+                Math.Abs(view.DefaultRowHeight - HierarchyGridViewModel.DEFAULT_ROW_HEIGHT)
+                > double.Epsilon
+            )
+                viewModel.DefaultRowHeight = view.DefaultRowHeight;
+
+            if (
+                Math.Abs(view.DefaultHeaderHeight - HierarchyGridViewModel.DEFAULT_HEADER_HEIGHT)
+                > double.Epsilon
+            )
+                viewModel.DefaultHeaderHeight = view.DefaultHeaderHeight;
+
+            if (
+                Math.Abs(view.DefaultHeaderWidth - HierarchyGridViewModel.DEFAULT_HEADER_WIDTH)
+                > double.Epsilon
+            )
+                viewModel.DefaultHeaderWidth = view.DefaultHeaderWidth;
+
+            if (!string.IsNullOrEmpty(view.StatusMessage))
+                viewModel.StatusMessage = view.StatusMessage;
+
             viewModel.EnableCrosshair = view.EnableCrosshair;
+
+            if (
+                Math.Abs(view.CellFontSize - HierarchyGridViewModel.DEFAULT_FONT_SIZE)
+                > float.Epsilon
+            )
+            {
+                viewModel.CellFontSize = view.CellFontSize;
+            }
+
+            if (
+                Math.Abs(view.HeaderFontSize - HierarchyGridViewModel.DEFAULT_FONT_SIZE)
+                > float.Epsilon
+            )
+            {
+                viewModel.HeaderFontSize = view.HeaderFontSize;
+            }
+
+            viewModel.CellFontFamily = view.CellFontFamily;
+            viewModel.HeaderFontFamily = view.HeaderFontFamily;
         }
 
         private static void RegisterToolTipInteractions(
@@ -310,12 +351,7 @@ namespace HierarchyGrid
                     if (!string.IsNullOrWhiteSpace(text))
                     {
                         view._tooltip.Content = text.Trim(); /* Trim gets rid of the extra line if one of the text is empty */
-                        view._tooltip.Placement = System
-                            .Windows
-                            .Controls
-                            .Primitives
-                            .PlacementMode
-                            .Mouse;
+                        view._tooltip.Placement = PlacementMode.Mouse;
                         view._tooltip.IsOpen = true;
                     }
 
@@ -331,12 +367,7 @@ namespace HierarchyGrid
                     if (!string.IsNullOrWhiteSpace(ctx.Input.Definition.Tooltip))
                     {
                         view._tooltip.Content = ctx.Input.Definition.Tooltip.Trim(); /* Trim gets rid of the extra line if one of the text is empty */
-                        view._tooltip.Placement = System
-                            .Windows
-                            .Controls
-                            .Primitives
-                            .PlacementMode
-                            .Mouse;
+                        view._tooltip.Placement = PlacementMode.Mouse;
                         view._tooltip.IsOpen = true;
                     }
 

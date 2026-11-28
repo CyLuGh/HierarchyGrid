@@ -1,67 +1,64 @@
 ﻿using System.Windows;
+using HierarchyGrid.Definitions;
 
 namespace HierarchyGrid
 {
     public partial class Grid
     {
-        public int DefaultColumnWidth
+        public double DefaultColumnWidth
         {
-            get { return (int)GetValue(DefaultColumnWidthProperty); }
+            get { return (double)GetValue(DefaultColumnWidthProperty); }
             set { SetValue(DefaultColumnWidthProperty, value); }
         }
 
-        // Using a DependencyProperty as the backing store for DefaultColumnWidth.  This enables animation, styling, binding, etc...
         public static readonly DependencyProperty DefaultColumnWidthProperty =
             DependencyProperty.Register(
-                "DefaultColumnWidth",
-                typeof(int),
+                nameof(DefaultColumnWidth),
+                typeof(double),
                 typeof(Grid),
-                new FrameworkPropertyMetadata(120)
+                new FrameworkPropertyMetadata(HierarchyGridViewModel.DEFAULT_COLUMN_WIDTH)
             );
 
-        public int DefaultRowHeight
+        public double DefaultRowHeight
         {
-            get { return (int)GetValue(DefaultRowHeightProperty); }
+            get { return (double)GetValue(DefaultRowHeightProperty); }
             set { SetValue(DefaultRowHeightProperty, value); }
         }
 
-        // Using a DependencyProperty as the backing store for DefaultRowHeight.  This enables animation, styling, binding, etc...
         public static readonly DependencyProperty DefaultRowHeightProperty =
             DependencyProperty.Register(
-                "DefaultRowHeight",
-                typeof(int),
+                nameof(DefaultRowHeight),
+                typeof(double),
                 typeof(Grid),
-                new FrameworkPropertyMetadata(30)
+                new FrameworkPropertyMetadata(HierarchyGridViewModel.DEFAULT_ROW_HEIGHT)
             );
 
-        public int DefaultHeaderWidth
+        public double DefaultHeaderWidth
         {
-            get { return (int)GetValue(DefaultHeaderWidthProperty); }
+            get { return (double)GetValue(DefaultHeaderWidthProperty); }
             set { SetValue(DefaultHeaderWidthProperty, value); }
         }
 
-        // Using a DependencyProperty as the backing store for DefaultHeaderWidth.  This enables animation, styling, binding, etc...
         public static readonly DependencyProperty DefaultHeaderWidthProperty =
             DependencyProperty.Register(
-                "DefaultHeaderWidth",
-                typeof(int),
+                nameof(DefaultHeaderWidth),
+                typeof(double),
                 typeof(Grid),
-                new FrameworkPropertyMetadata(80)
+                new FrameworkPropertyMetadata(HierarchyGridViewModel.DEFAULT_HEADER_WIDTH)
             );
 
-        public int DefaultHeaderHeight
+        public double DefaultHeaderHeight
         {
-            get { return (int)GetValue(DefaultHeaderHeightProperty); }
+            get { return (double)GetValue(DefaultHeaderHeightProperty); }
             set { SetValue(DefaultHeaderHeightProperty, value); }
         }
 
-        // Using a DependencyProperty as the backing store for DefaultHeaderHeight.  This enables animation, styling, binding, etc...
         public static readonly DependencyProperty DefaultHeaderHeightProperty =
             DependencyProperty.Register(
-                "DefaultHeaderHeight",
-                typeof(int),
+                nameof(DefaultHeaderHeight),
+                typeof(double),
                 typeof(Grid),
-                new FrameworkPropertyMetadata(30)
+                new FrameworkPropertyMetadata(HierarchyGridViewModel.DEFAULT_HEADER_HEIGHT)
             );
 
         public string? StatusMessage
@@ -70,13 +67,12 @@ namespace HierarchyGrid
             set { SetValue(StatusMessageProperty, value); }
         }
 
-        // Using a DependencyProperty as the backing store for StatusMessage.  This enables animation, styling, binding, etc...
         public static readonly DependencyProperty StatusMessageProperty =
             DependencyProperty.Register(
-                "StatusMessage",
+                nameof(StatusMessage),
                 typeof(string),
                 typeof(Grid),
-                new FrameworkPropertyMetadata(null)
+                new FrameworkPropertyMetadata(string.Empty)
             );
 
         public bool EnableCrosshair
@@ -85,15 +81,67 @@ namespace HierarchyGrid
             set { SetValue(EnableCrosshairProperty, value); }
         }
 
-        // Using a DependencyProperty as the backing store for EnableCrosshair.  This enables animation, styling, binding, etc...
         public static readonly DependencyProperty EnableCrosshairProperty =
             DependencyProperty.Register(
-                "EnableCrosshair",
+                nameof(EnableCrosshair),
                 typeof(bool),
                 typeof(Grid),
                 new FrameworkPropertyMetadata(false)
             );
 
         // TODO: add dependency properties for font sizes
+        public float CellFontSize
+        {
+            get { return (float)GetValue(CellFontSizeProperty); }
+            set { SetValue(CellFontSizeProperty, value); }
+        }
+
+        public static readonly DependencyProperty CellFontSizeProperty =
+            DependencyProperty.Register(
+                nameof(CellFontSize),
+                typeof(float),
+                typeof(Grid),
+                new FrameworkPropertyMetadata(HierarchyGridViewModel.DEFAULT_FONT_SIZE)
+            );
+
+        public float HeaderFontSize
+        {
+            get { return (float)GetValue(HeaderFontSizeProperty); }
+            set { SetValue(HeaderFontSizeProperty, value); }
+        }
+
+        public static readonly DependencyProperty HeaderFontSizeProperty =
+            DependencyProperty.Register(
+                nameof(HeaderFontSize),
+                typeof(float),
+                typeof(Grid),
+                new FrameworkPropertyMetadata(HierarchyGridViewModel.DEFAULT_FONT_SIZE)
+            );
+
+        public string CellFontFamily
+        {
+            get { return (string)GetValue(CellFontFamilyProperty); }
+            set { SetValue(CellFontFamilyProperty, value); }
+        }
+
+        public static readonly DependencyProperty CellFontFamilyProperty =
+            DependencyProperty.Register(
+                nameof(CellFontFamily),
+                typeof(string),
+                typeof(Grid)
+            );
+
+        public string HeaderFontFamily
+        {
+            get { return (string)GetValue(HeaderFontFamilyProperty); }
+            set { SetValue(HeaderFontFamilyProperty, value); }
+        }
+
+        public static readonly DependencyProperty HeaderFontFamilyProperty =
+            DependencyProperty.Register(
+                nameof(HeaderFontFamily),
+                typeof(string),
+                typeof(Grid)
+            );
     }
 }

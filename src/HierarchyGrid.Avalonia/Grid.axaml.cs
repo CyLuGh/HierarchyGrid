@@ -259,6 +259,10 @@ public partial class Grid : ReactiveUserControl<HierarchyGridViewModel>
         if (Math.Abs(view.CellFontSize - HierarchyGridViewModel.DEFAULT_FONT_SIZE) > float.Epsilon)
         {
             viewModel.CellFontSize = view.CellFontSize;
+        }
+
+        if (Math.Abs(view.HeaderFontSize - HierarchyGridViewModel.DEFAULT_FONT_SIZE) > float.Epsilon)
+        {
             viewModel.HeaderFontSize = view.HeaderFontSize;
         }
 

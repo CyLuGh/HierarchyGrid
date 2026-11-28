@@ -1349,6 +1349,14 @@ public partial class HierarchyGridViewModel : ReactiveObject, IActivatableViewMo
         // Need to render headers
         var headersSpace = headersSizes.Sum() * scale;
 
+        // Check if every cells can fit on available space: there may be no need to scroll!
+        var allCells =
+            definitions.FlatList(false).Sum(r => cellsSizes.GetValueOrDefault(r.Position, 0d))
+            * scale;
+
+        if (headersSpace + allCells < available)
+            return 0;
+
         // Need to render fixed items
         var frozenSpace =
             definitions.Where(x => x.Frozen).Sum(r => cellsSizes.GetValueOrDefault(r.Position, 0d))
@@ -1358,8 +1366,7 @@ public partial class HierarchyGridViewModel : ReactiveObject, IActivatableViewMo
         int offset = maxOffset;
 
         while (
-            offset > 0
-            && availableSpace > cellsSizes.GetValueOrDefault(offset - 1, double.MaxValue)
+            offset > 0 && availableSpace > cellsSizes.GetValueOrDefault(offset - 1, double.MaxValue)
         )
         {
             var size = cellsSizes.GetValueOrDefault(offset, double.NaN);

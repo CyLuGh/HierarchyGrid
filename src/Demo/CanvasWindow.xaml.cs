@@ -6,6 +6,7 @@ using HierarchyGrid.Definitions;
 using LanguageExt;
 using ReactiveUI;
 using ReactiveUI.Primitives;
+using ReactiveUI.Primitives.Signals;
 using Splat;
 using SelectionMode = HierarchyGrid.Definitions.SelectionMode;
 
@@ -139,21 +140,18 @@ namespace Demo
                                             int.TryParse(o.ToString(), out var i)
                                                 ? i switch
                                                 {
-                                                    17
-                                                        => (
-                                                            new ThemeColor(150, 100, 120, 0),
-                                                            new ThemeColor(255, 0, 0, 0)
-                                                        ),
-                                                    18
-                                                        => (
-                                                            new ThemeColor(150, 0, 100, 120),
-                                                            new ThemeColor(255, 255, 0, 0)
-                                                        ),
-                                                    _
-                                                        => (
-                                                            new ThemeColor(0, 0, 0, 0),
-                                                            new ThemeColor(0, 255, 0, 0)
-                                                        ),
+                                                    17 => (
+                                                        new ThemeColor(150, 100, 120, 0),
+                                                        new ThemeColor(255, 0, 0, 0)
+                                                    ),
+                                                    18 => (
+                                                        new ThemeColor(150, 0, 100, 120),
+                                                        new ThemeColor(255, 255, 0, 0)
+                                                    ),
+                                                    _ => (
+                                                        new ThemeColor(0, 0, 0, 0),
+                                                        new ThemeColor(0, 255, 0, 0)
+                                                    ),
                                                 }
                                                 : (
                                                     new ThemeColor(0, 0, 0, 0),
@@ -172,10 +170,9 @@ namespace Demo
                                             cdef.RightDecor = (_, o) =>
                                                 o switch
                                                 {
-                                                    int i
-                                                        => i % 2 == 0
-                                                            ? "Resources/comment.svg"
-                                                            : string.Empty,
+                                                    int i => i % 2 == 0
+                                                        ? "Resources/comment.svg"
+                                                        : string.Empty,
                                                     _ => string.Empty,
                                                 };
                                             cdef.Editor = (p, c, s) =>
@@ -299,6 +296,20 @@ namespace Demo
         private void OtherThemeClick(object sender, RoutedEventArgs e)
         {
             TestGrid.ViewModel!.Theme = new OtherTheme();
+        }
+
+        private void ScrollBottomClick(object sender, RoutedEventArgs e)
+        {
+            Signal
+                .Return(RxVoid.Default)
+                .InvokeCommand(FoldedSampleHierarchyGrid.ViewModel, x => x.ScrollToBottomCommand);
+        }
+
+        private void ScrollRightClick(object sender, RoutedEventArgs e)
+        {
+            Signal
+                .Return(RxVoid.Default)
+                .InvokeCommand(FoldedSampleHierarchyGrid.ViewModel, x => x.ScrollToRightCommand);
         }
     }
 }

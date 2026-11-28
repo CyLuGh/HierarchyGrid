@@ -49,6 +49,10 @@
                                 Click="RestoreStateClick" />
                         <Button Content="Restore State with compare"
                                 Click="RestoreStateCompareClick" />
+                        <Button Content="Scroll to bottom"
+                                Click="ScrollBottomClick"/>
+                        <Button Content="Scroll to right"
+                                Click="ScrollRightClick"/>
                     </UniformGrid>
                     <hierarchyGrid:Grid  x:Name="FoldedSampleHierarchyGrid"
                                          Margin="10" />
