@@ -1,41 +1,46 @@
 <Project>
   <PropertyGroup>
     <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
-    <CentralPackageTransitivePinningEnabled>false</CentralPackageTransitivePinningEnabled>
+    <CentralPackageTransitivePinningEnabled>true</CentralPackageTransitivePinningEnabled>
+    
+    <AvaloniaVersion>12.2.1</AvaloniaVersion>
+    <ReactiveUIVersion>28.1.0</ReactiveUIVersion>
+    <ReactiveUIPrimitivesVersion>10.4.0</ReactiveUIPrimitivesVersion>
+    <SkiaSharpVersion>4.159.0</SkiaSharpVersion>
   </PropertyGroup>
   <ItemGroup>
-    <PackageVersion Include="Avalonia" Version="12.2.0" />
-    <PackageVersion Include="Avalonia.Desktop" Version="12.2.0" />
-    <PackageVersion Include="Avalonia.Diagnostics" Version="11.3.22" />
-    <PackageVersion Include="Avalonia.Fonts.Inter" Version="12.2.0" />
-    <PackageVersion Include="Avalonia.Skia" Version="12.2.0" />
-    <PackageVersion Include="Avalonia.Themes.Fluent" Version="12.2.0" />
+    <PackageVersion Include="Avalonia" Version="$(AvaloniaVersion)" />
+    <PackageVersion Include="Avalonia.Desktop" Version="$(AvaloniaVersion)" />
+    <PackageVersion Include="Avalonia.Fonts.Inter" Version="$(AvaloniaVersion)" />
+    <PackageVersion Include="Avalonia.Skia" Version="$(AvaloniaVersion)" />
+    <PackageVersion Include="Avalonia.Themes.Fluent" Version="$(AvaloniaVersion)" />
+    
+    <PackageVersion Include="ReactiveUI" Version="$(ReactiveUIVersion)" />
+    <PackageVersion Include="ReactiveUI.Testing" Version="$(ReactiveUIVersion)" />
+    <PackageVersion Include="ReactiveUI.WPF" Version="$(ReactiveUIVersion)" />
+    <PackageVersion Include="ReactiveUI.Avalonia" Version="12.1.9" />
+    <PackageVersion Include="ReactiveUI.Primitives.ObservableEvents" Version="$(ReactiveUIPrimitivesVersion)" />
+    
     <PackageVersion Include="Bogus" Version="35.6.5" />
     <PackageVersion Include="FluentAssertions" Version="8.11.0" />
     <PackageVersion Include="LanguageExt.Core" Version="4.4.9" />
     <PackageVersion Include="Microsoft.NET.Test.Sdk" Version="18.12.0" />
     <PackageVersion Include="morelinq" Version="4.4.0" />
     <PackageVersion Include="NLog" Version="6.2.2" />
-    <PackageVersion Include="ReactiveMarbles.ObservableEvents.SourceGenerator" Version="1.3.1" />
-    <PackageVersion Include="ReactiveUI" Version="28.0.0" />
-    <PackageVersion Include="ReactiveUI.Avalonia" Version="12.1.9" />
-    <PackageVersion Include="ReactiveUI.Primitives" Version="10.2.4" />
-    <PackageVersion Include="ReactiveUI.Primitives.Avalonia" Version="10.2.4" />
-    <PackageVersion Include="ReactiveUI.Primitives.Wpf" Version="10.2.4" />
-    <PackageVersion Include="ReactiveUI.Testing" Version="28.0.0" />
-    <PackageVersion Include="ReactiveUI.WPF" Version="28.0.0" />
-    <PackageVersion Include="SkiaSharp" Version="4.158.0" />
-    <PackageVersion Include="SkiaSharp.HarfBuzz" Version="4.158.0" />
-    <PackageVersion Include="SkiaSharp.NativeAssets.Linux" Version="4.158.0" />
-    <PackageVersion Include="SkiaSharp.NativeAssets.macOS" Version="4.158.0" />
-    <PackageVersion Include="SkiaSharp.NativeAssets.Win32" Version="4.158.0" />
-    <PackageVersion Include="SkiaSharp.Views.WPF" Version="4.158.0" />
+    
+    <PackageVersion Include="SkiaSharp" Version="$(SkiaSharpVersion)" />
+    <PackageVersion Include="SkiaSharp.HarfBuzz" Version="$(SkiaSharpVersion)" />
+    <PackageVersion Include="SkiaSharp.NativeAssets.Linux" Version="$(SkiaSharpVersion)" />
+    <PackageVersion Include="SkiaSharp.NativeAssets.macOS" Version="$(SkiaSharpVersion)" />
+    <PackageVersion Include="SkiaSharp.NativeAssets.Win32" Version="$(SkiaSharpVersion)" />
+    <PackageVersion Include="SkiaSharp.Views.WPF" Version="$(SkiaSharpVersion)" />
+    
     <PackageVersion Include="Splat.DependencyInjection.SourceGenerator" Version="4.0.0" />
-    <PackageVersion Include="Svg.Skia" Version="5.2.4" />
+    <PackageVersion Include="Svg.Skia" Version="5.2.5" />
     <PackageVersion Include="System.Text.Json" Version="10.0.3" />
     <PackageVersion Include="TextCopy" Version="6.2.1" />
-    <PackageVersion Include="Topten.RichTextKit" Version="0.6.175" />
-    <PackageVersion Include="xunit" Version="2.9.3" />
+    <PackageVersion Include="Topten.RichTextKit" Version="0.7.176" />
+    <PackageVersion Include="xunit.v3" Version="4.0.3" />
     <PackageVersion Include="xunit.runner.visualstudio" Version="4.0.1" />
   </ItemGroup>
 </Project>

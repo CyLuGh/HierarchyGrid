@@ -28,6 +28,5 @@
     <PackageReference Include="LanguageExt.Core" />
     <PackageReference Include="morelinq" />
     <PackageReference Include="ReactiveUI" />
-    <PackageReference Include="ReactiveUI.Primitives" />
   </ItemGroup>
 </Project>

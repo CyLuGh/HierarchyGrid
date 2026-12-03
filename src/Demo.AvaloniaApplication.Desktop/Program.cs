@@ -17,11 +17,12 @@ class Program
     public static AppBuilder BuildAvaloniaApp() =>
         AppBuilder
             .Configure<App>()
+             .UseReactiveUI(static builder =>
+            {
+                builder.WithExceptionHandler(ViewModelLocator.GeneralExceptionHandler);
+            })
             .UsePlatformDetect()
             .WithInterFont()
             .LogToTrace()
-            .UseReactiveUI(builder =>
-            {
-                builder.WithExceptionHandler(ViewModelLocator.GeneralExceptionHandler);
-            });
+           ;
 }
